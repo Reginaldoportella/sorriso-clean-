@@ -1,7 +1,7 @@
+import { TreatmentExplorer } from './components/TreatmentExplorer'
 import { FinalCTA } from './components/FinalCTA'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
-import { TrustIndicators } from './components/TrustIndicators'
 import { ServicesSection } from './components/Services'
 import { AboutSection } from './components/About'
 import { TestimonialsSection } from './components/Testimonials'
@@ -18,9 +18,9 @@ export default function App() {
       <main>
         <Hero />
 
-        <TrustIndicators />
-
         <ServicesSection />
+
+        <TreatmentExplorer />
 
         <DifferencialSection />
 

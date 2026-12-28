@@ -16,11 +16,12 @@ export function AboutSection() {
       <div className="section-container grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="overflow-hidden rounded-2xl border border-border bg-muted p-2 shadow-lg">
           <img
+            loading="lazy" decoding="async"
             src={clinicImage}
             alt="Recepção moderna da clínica Sorriso Clean"
             className="aspect-[4/3] w-full rounded-xl object-cover"
-            width={1024}
-            height={768}
+            width={1448}
+            height={1086}
           />
         </div>
 

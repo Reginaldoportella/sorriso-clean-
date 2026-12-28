@@ -41,11 +41,12 @@ export function TestimonialsSection() {
 
         <div className="grid overflow-hidden rounded-2xl bg-primary shadow-xl lg:grid-cols-[1.1fr_0.9fr]">
           <img
+            loading="lazy" decoding="async"
             src={doctorImage}
             alt="Dentista da equipe Sorriso Clean"
             className="h-full min-h-80 w-full object-cover object-left"
-            width={1024}
-            height={768}
+            width={1448}
+            height={1086}
           />
           <div className="flex flex-col justify-center p-8 text-white sm:p-10 lg:p-12">
             <Quotes className="size-10 text-secondary" weight="fill" />

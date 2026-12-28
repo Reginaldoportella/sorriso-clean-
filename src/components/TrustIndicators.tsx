@@ -1,26 +1,28 @@
-import { MagicWand, Smiley, Sparkle, Syringe, Tooth } from '@phosphor-icons/react'
+import { treatments } from './treatments'
 
-const treatments = [
-  { label: 'Limpeza dental', icon: Tooth },
-  { label: 'Clareamento', icon: Sparkle },
-  { label: 'Implantes', icon: Syringe },
-  { label: 'Ortodontia', icon: Smiley },
-  { label: 'Restaurações', icon: MagicWand },
-]
-
-export function TrustIndicators() {
+export function TrustIndicators({ onSelect }: { onSelect: (id: string) => void }) {
   return (
-    <section className="section-shell bg-card" aria-label="Tratamentos em destaque">
+    <section className="treatments" aria-label="Tratamentos em destaque">
       <div className="section-container">
-        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-y-5 min-[360px]:grid-cols-3 md:grid-cols-6">
           {treatments.map((item) => {
             const Icon = item.icon
             return (
-              <a key={item.label} href="#servicos" className="group flex flex-col items-center gap-3 text-center">
-                <span className="flex size-20 items-center justify-center rounded-full border border-secondary/40 bg-white text-primary transition-colors group-hover:border-secondary group-hover:bg-accent">
-                  <Icon className="size-10" weight="duotone" />
+              <a key={item.id}
+                href={`#${item.id}`}
+                onClick={(event) => {
+                  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+                  if (location.hash === event.currentTarget.hash) {
+                    event.preventDefault()
+                    onSelect(item.id)
+                  }
+                }}
+                className="group flex flex-col items-center gap-3 text-center"
+              >
+                <span className="flex size-14 sm:size-18 items-center justify-center rounded-full border border-secondary/40 bg-white text-primary transition group-hover:border-secondary group-hover:bg-accent">
+                  <Icon className="size-8" weight="duotone" />
                 </span>
-                <span className="max-w-28 text-sm font-semibold leading-5 text-primary">{item.label}</span>
+                <span className="text-[11px] min-[390px]:text-xs lg:text-sm font-semibold leading-5 text-primary">{item.name}</span>
               </a>
             )
           })}

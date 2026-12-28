@@ -1,7 +1,8 @@
-import { ArrowRight, CalendarBlank, ShieldCheck, Smiley, Tooth } from '@phosphor-icons/react'
-
+import { ArrowDown, ArrowUpRight, ShieldCheck, Smiley, Tooth } from '@phosphor-icons/react'
 import heroImage from '@/assets/brand/hero-sorriso-clean.webp'
 import { Button } from '@/components/ui/button'
+import { BrandScene } from './BrandScene'
+import './experience.css'
 
 const benefits = [
   { label: 'Atendimento humanizado', icon: ShieldCheck },
@@ -11,53 +12,28 @@ const benefits = [
 
 export function Hero() {
   return (
-    <section id="inicio" className="relative min-h-[680px] overflow-hidden bg-primary sm:min-h-[720px]">
-      <img
-        src={heroImage}
-        alt="Paciente sorrindo durante atendimento odontológico"
-        className="absolute inset-0 h-full w-full object-cover object-center"
-        width={1536}
-        height={1024}
-      />
-
-      <div className="section-container relative flex min-h-[680px] items-center py-16 sm:min-h-[720px]">
-        <div className="w-full max-w-2xl text-white">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-secondary">
-            Cuidando do seu sorriso, todos os dias
-          </p>
-          <h1 className="max-w-xl text-balance text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-            Seu sorriso mais <span className="text-secondary">saudável, brilhante e confiante.</span>
-          </h1>
-          <p className="mt-6 max-w-lg text-pretty text-base leading-7 text-cyan-50 sm:text-lg">
-            Cuidado odontológico completo com tecnologia avançada, atendimento humanizado e profissionais especializados.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button size="lg" variant="secondary" className="rounded-full px-7" asChild>
-              <a href="#agendar">
-                <CalendarBlank weight="bold" />
-                Agende sua avaliação
-                <ArrowRight weight="bold" />
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" className="rounded-full border-white/30 bg-primary/20 text-white hover:bg-white/10 hover:text-white" asChild>
-              <a href="#servicos">Conheça os serviços</a>
-            </Button>
-          </div>
-
-          <ul className="mt-12 grid max-w-2xl gap-4 border-t border-white/20 pt-6 sm:grid-cols-3" aria-label="Benefícios">
-            {benefits.map((benefit) => {
-              const Icon = benefit.icon
-              return (
-                <li key={benefit.label} className="flex items-center gap-3 text-sm font-medium text-white">
-                  <Icon className="size-7 shrink-0 text-secondary" weight="duotone" />
-                  {benefit.label}
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+    <section id="inicio" className="intro">
+      <div className="portrait">
+        <img src={heroImage} fetchPriority="high" width={1586} height={992}
+          alt="Paciente sorrindo durante atendimento odontológico" />
       </div>
+      <div className="section-container intro-content">
+        <p className="signature">Odontologia desde 2010</p>
+        <h1>Seu sorriso mais<br />saudável, brilhante<br /><span>e confiante.</span></h1>
+        <p className="intro-lead">Cuidado odontológico completo com tecnologia avançada, atendimento humanizado e profissionais especializados.</p>
+        <div className="intro-actions">
+          <Button size="lg" variant="secondary" className="rounded-full" asChild>
+            <a href="#agendar">Agende sua avaliação <ArrowUpRight weight="bold" /></a>
+          </Button>
+          <a href="#servicos">Conheça os serviços <ArrowDown /></a>
+        </div>
+        <ul aria-label="Benefícios">
+          {benefits.map(({ label, icon: Icon }) => (
+            <li key={label}><Icon weight="duotone" />{label}</li>
+          ))}
+        </ul>
+      </div>
+      <BrandScene />
     </section>
   )
 }

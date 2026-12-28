@@ -1,0 +1,104 @@
+header.sticky { background: #002b5bf5; backdrop-filter: blur(18px); }
+:root { --header-bar: clamp(74px, 6.3vw, 92px); }
+header.sticky > div { height: var(--header-bar); }
+header nav a:hover { color: var(--secondary); }
+header nav a { padding-inline: 1.15rem; }
+header a[href="#agendar"] { min-height: 42px; padding-inline: 22px; }
+.intro { position: relative; background: var(--primary); color: white; }
+.portrait, .portrait::after { position: absolute; inset: 0; overflow: hidden; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 39%; }
+.portrait::after {
+  content: "";
+  background: linear-gradient(90deg,#002b5bf5 0%,#002b5bd9 25%,#002b5b91 50%,#002b5b00 62%),
+    linear-gradient(0deg,#002b5bbd,transparent 35%);
+}
+.intro-content { position: relative; padding-block: clamp(74px,7vw,118px) 60px; }
+.signature { display:flex; align-items:center; gap:14px; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.21em; }
+.signature::before { content:""; width:42px; height:2px; background:var(--secondary); }
+.intro h1 { margin:26px 0; font-size:clamp(40px,4.85vw,72px); line-height:1.075; letter-spacing:-.055em; font-weight:600; }
+.intro h1 span { color:var(--secondary); }
+.intro-lead { max-width:min(44vw,490px); font-size:clamp(16px,1.24vw,18px); line-height:1.75; color:#e2f3ff; }
+.intro-actions, .intro-actions a { display:flex; align-items:center; }
+.intro-actions { margin-top:34px; gap:32px; }
+.intro-actions a { font-size:15px; gap:12px; font-weight:500; }
+.intro-actions a:first-child { height:54px; padding-inline:26px; font-weight:600; box-shadow:0 8px 34px #00c6d726; }
+.intro-actions svg { width:19px; height:19px; transition: transform .3s; }
+.intro-actions a:hover svg { transform:translate(2px,-2px); }
+.intro-actions a:last-child svg { color:var(--secondary); }
+.intro ul { display:flex; max-width:570px; margin-top:clamp(50px,5vw,82px); padding-top:28px; border-top:1px solid #ffffff38; gap:24px; }
+.intro li { display:flex; align-items:center; gap:12px; font-size:14px; line-height:1.45; max-width:166px; }
+.intro li svg { flex:none; width:32px; height:32px; color:var(--secondary); }
+.brand-scene {
+  position:absolute; width:clamp(166px,17vw,278px); aspect-ratio:1; bottom:-9%; left:69%;
+  transform:translateX(-50%); z-index:1; pointer-events:none;
+  background:radial-gradient(ellipse,#00c6d745,transparent 70%);
+}
+.brand-scene canvas,.brand-scene span { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 5px 4px #002b5b38) drop-shadow(0 15px 12px #002b5b38); }
+.brand-scene span { background:center/contain no-repeat; }
+.brand-scene[data-ready] span { visibility:hidden; }
+.brand-scene::before,.brand-scene::after {
+  content:""; position:absolute; inset:29% -22%; border:1px solid #65f6ff9c; border-radius:50%;
+  transform:rotate(-18deg);
+}
+.brand-scene::after { inset:24% -28%; opacity:.45; transform:rotate(-26deg); }
+.treatments { padding:104px 0 48px; background:linear-gradient(#e1f7fa,var(--background)); }
+.treatments a:hover span:first-child { transform:translateY(-4px); }
+#servicos { padding-top:48px; }
+.service { position:relative; border-radius:24px; background:linear-gradient(145deg,#fff 60%,#edfafd); box-shadow:0 14px 40px #002b5b09; transition:transform .35s,box-shadow .35s; }
+.service:hover,.service:focus-within { transform:perspective(900px) rotateX(2deg); box-shadow:0 20px 46px #002b5b1a; }
+.service .number { position:absolute; right:28px; top:30px; font-size:13px; color:#527086; letter-spacing:.14em; }
+.service button { width:100%; min-height:48px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:16px; font-size:14px; font-weight:600; }
+.service button span { font-size:22px; line-height:1; color:#006f8e; }
+.service .detail { margin-top:12px; font-size:14px; line-height:1.7; color:#375775; }
+@media(max-width:1100px) {
+  .intro ul { max-width:52vw; gap:16px; }
+  .intro li { font-size:12px; gap:6px; }
+  .brand-scene { left:74%; }
+  .intro-actions { gap:18px; }
+  .intro-actions a { font-size:14px; }
+}
+@media(max-width:850px) {
+  .portrait { height:clamp(300px,75vw,490px); }
+  .portrait img { object-position:85% 20%; }
+  .portrait::after { background:linear-gradient(transparent 42%,#002b5b 100%); }
+  .intro-content { padding:clamp(209px,53vw,380px) 6vw 78px; }
+  .intro h1 { font-size:min(9.35vw,58px); margin:13px 0; line-height:1.1; }
+  .signature { font-size:10px; letter-spacing:.16em; }
+  .signature::before { width:26px; }
+  .intro-lead { max-width:480px; font-size:15px; line-height:1.65; }
+  .intro-actions { flex-wrap:wrap; margin-top:22px; }
+  .intro ul { max-width:520px; margin-top:19px; padding-top:14px; gap:8px; }
+  .intro li { flex:1; flex-direction:column; text-align:center; font-size:clamp(10px,2.7vw,13px); }
+  .brand-scene { left:50%; width:116px; bottom:-50px; }
+  .treatments { padding:82px 0 22px; }
+}
+@media(max-width:540px) {
+  .intro-actions { flex-direction:column; align-items:start; gap:12px; margin-top:16px; }
+  .intro-actions a:first-child { height:48px; }
+  .intro-actions a:last-child { font-size:13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .service:hover,.service:focus-within,.treatments a:hover span:first-child,.intro-actions a:hover svg { transform:none; }
+}
+
+/* Consistent lettering and lighting through the rest of the page. */
+main h2 { letter-spacing:-.04em; font-weight:600; line-height:1.14; }
+#diferenciais, #agendar {
+  background:radial-gradient(ellipse at top right,#00c6d72b,transparent 60%),var(--primary);
+}
+#sobre .section-container > div:first-child {
+  border:0; border-radius:28px; padding:0; box-shadow:0 24px 54px #002b5b1c;
+}
+#depoimentos .grid.bg-primary { border-radius:28px; }
+#depoimentos blockquote { font-size:clamp(24px,2.5vw,38px); letter-spacing:-.04em; line-height:1.3; }
+:is(a,button):focus-visible { outline:3px solid #008599; outline-offset:4px; }
+:is(.intro,header,#agendar) a:focus-visible { outline-color:white; }
+@supports (animation-timeline:view()) {
+@media(min-width:851px) {
+  .portrait img { animation:portrait-depth linear both; animation-timeline:view(); animation-range:exit 0% exit 100%; }
+}
+}
+@keyframes portrait-depth { to { transform:scale(1.06) translateY(2%); } }
+@media(prefers-reduced-motion:reduce) {
+  .portrait img { animation:none; }
+}
