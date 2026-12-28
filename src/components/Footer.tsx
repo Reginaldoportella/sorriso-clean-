@@ -1,5 +1,6 @@
 import { Clock, EnvelopeSimple, InstagramLogo, MapPin, Phone, WhatsappLogo } from '@phosphor-icons/react'
 
+import { phoneLabel, phoneUrl, whatsappUrl } from '@/lib/contact'
 import logoMark from '@/assets/brand/logo-mark-sorriso-clean.png'
 import { Button } from '@/components/ui/button'
 
@@ -34,7 +35,7 @@ export function Footer() {
                 </a>
               </Button>
               <Button size="icon" variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-secondary" asChild>
-                <a href="https://wa.me/5511987654321" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                   <WhatsappLogo weight="bold" />
                 </a>
               </Button>
@@ -56,7 +57,7 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-white">Contato</h3>
             <ul className="mt-4 space-y-4 text-sm text-cyan-50/75">
               <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-secondary" weight="fill" /> Rua das Flores, 123 — São Paulo, SP</li>
-              <li><a className="flex gap-3 hover:text-secondary" href="tel:+5511987654321"><Phone className="mt-0.5 size-4 shrink-0 text-secondary" weight="fill" /> +55 11 98765-4321</a></li>
+              <li><a className="flex gap-3 hover:text-secondary" href={phoneUrl}><Phone className="mt-0.5 size-4 shrink-0 text-secondary" weight="fill" /> {phoneLabel}</a></li>
               <li><a className="flex gap-3 hover:text-secondary" href="mailto:contato@sorrisoclean.com.br"><EnvelopeSimple className="mt-0.5 size-4 shrink-0 text-secondary" weight="fill" /> contato@sorrisoclean.com.br</a></li>
               <li className="flex gap-3"><Clock className="mt-0.5 size-4 shrink-0 text-secondary" weight="fill" /> Seg–Sex, 8h–19h · Sáb, 8h–12h</li>
             </ul>

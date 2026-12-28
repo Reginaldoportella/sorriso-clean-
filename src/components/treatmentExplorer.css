@@ -23,7 +23,17 @@
 .dental-stage { display:grid; justify-items:center; }
 .dental-orbit {
   width:min(100%,480px); position:relative; aspect-ratio:1;
-  background:radial-gradient(ellipse 30% 5% at 50% 90%,#03588540,transparent 100%);
+  --contact-x: 50%;
+  --contact-y: 87%;
+  --contact-width: 18%;
+  background:
+    radial-gradient(ellipse var(--contact-width) 2.7% at var(--contact-x) var(--contact-y), #0647683d, transparent),
+    radial-gradient(ellipse 32% 6% at 50% var(--contact-y), #1356722b, transparent);
+}
+.dental-orbit[data-treatment="implantodontia"] { --contact-x: 43%; --contact-width: 12%; }
+.dental-orbit[data-treatment="estetica-dental"] { --contact-x: 50%; }
+.dental-orbit[data-treatment="ortodontia"],.dental-orbit[data-treatment="periodontia"] {
+  --contact-y: 80%; --contact-width: 34%;
 }
 .dental-orbit::before,.dental-orbit::after {
   content:""; position:absolute; pointer-events:none; border-radius:50%;
@@ -70,3 +80,13 @@
   .dental-copy h3 { margin-block:5px 8px; }
   .dental-copy p { font-size:14px; margin-bottom:8px; }
 }
+
+.dental-object canvas,.dental-object img { position:absolute; inset:0; }
+.dental-object:not([data-drawn]) canvas,.dental-object[data-drawn] img { visibility:hidden; }
+.dental-controls { display:grid; justify-items:center; grid-template-rows:auto 38px; }
+.dental-replay {
+  display:flex; align-items:center; gap:6px; color:#006479; font-size:13px;
+  cursor:pointer; border-radius:18px; padding:6px 14px;
+}
+.dental-replay:hover { background:#ffffffba; }
+.dental-replay svg { font-size:16px; }

@@ -63,8 +63,8 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1440, 900]]
       }
       await expect(page).toHaveURL(/#agendar$/)
       await belowHeader('#agendar h2, #agendar a')
-      await expect(page.locator('#agendar a').first()).toHaveAttribute('href', /^https:\/\/wa\.me\/5511987654321\?text=/)
-      await expect(page.locator('#agendar a').last()).toHaveAttribute('href', 'tel:+5511987654321')
+      await expect(page.locator('#agendar a').first()).toHaveAttribute('href', /^https:\/\/wa\.me\/999999999\?text=/)
+      await expect(page.locator('#agendar a').last()).toHaveAttribute('href', 'tel:+999999999')
     }
     if (width === 1440) {
       await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
@@ -94,3 +94,17 @@ for (const mode of ['reduced motion', 'without WebGL']) {
     }
   })
 }
+test('all public contact links use the demo number', async ({ page }) => {
+  await page.goto('http://localhost:5175/')
+  const whatsapp = page.locator('a[href^="https://wa.me/"]')
+  const calls = page.locator('a[href^="tel:"]')
+  await expect(whatsapp).toHaveCount(3)
+  await expect(calls).toHaveCount(2)
+  for (const link of await whatsapp.all()) {
+    expect(new URL((await link.getAttribute('href'))!).pathname).toBe('/999999999')
+  }
+  for (const link of await calls.all()) {
+    await expect(link).toHaveAttribute('href', 'tel:+999999999')
+  }
+  await expect(page.locator('footer')).toContainText('99-9999999')
+})
