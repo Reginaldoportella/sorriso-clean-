@@ -88,7 +88,10 @@ for (const mode of ['reduced motion', 'without WebGL']) {
     await page.waitForLoadState('networkidle')
     await expect(page.locator('.brand-scene span')).toBeVisible()
     await expect(page.locator('.brand-scene canvas')).toHaveCount(0)
-    for (const width of [320, 390, 768, 851, 1024, 1440]) {
+    if (mode === 'reduced motion') {
+      await expect(page.locator('.dental-layout')).toHaveCSS('transition-duration', '0s')
+    }
+    for (const width of [320, 360, 390, 768, 851, 1024, 1440]) {
       await page.setViewportSize({ width, height: 850 })
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
     }
